@@ -4,8 +4,8 @@
 > L'IA est autorisée **à condition d'être déclarée ici**. Un usage non déclaré est sanctionné par une note négative.
 > Aucun usage d'IA ? Écrivez « Aucun usage d'IA » dans la section ci-dessous et gardez le fichier.
 
-- **Nom et prénom** : 
-- **Numéro d'étudiant** : ETU
+- **Nom et prénom** : RAJAONSON Nomena Frédéric 
+- **Numéro d'étudiant** : ETU4866
 
 ## Usages de l'IA
 

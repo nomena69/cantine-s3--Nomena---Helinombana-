@@ -1,14 +1,45 @@
 <?php
 
+declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
-require __DIR__ . '/../src/Reservation.php';
 
 use App\Database;
+use App\Reservation;
+
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
-// Page d'accueil : formulaire de réservation et liste des réservations.
+Flight::route('POST /reserver', function () {
+    $pdo = Database::connexion();
+    $reservation = new Reservation($pdo);
+
+    $data      = Flight::request()->data;
+    $client    = (string) ($data->client ?? '');
+    $menu      = (string) ($data->menu ?? '');
+    $couverts  = (string) ($data->couverts ?? '');
+    $dateDebut = trim((string) ($data->date_debut ?? ''));
+    $dateFin   = trim((string) ($data->date_fin ?? ''));
+    $dateJour  = trim((string) ($data->date_jour ?? '2026-03-02'));
+
+    $resultat = $reservation->inserer($client, $menu, (int) $couverts, $dateDebut, $dateFin, $dateJour);
+
+    Flight::render('accueil', [
+        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+        'menus'        => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+        'message'      => $resultat['message'],
+        'type'         => $resultat['ok'] ? 'succes' : 'erreur',
+        'saisie'       => $resultat['ok'] ? [] : [
+            'client'     => $client,
+            'menu'       => $menu,
+            'couverts'   => $couverts,
+            'date_debut' => $dateDebut,
+            'date_fin'   => $dateFin,
+        ],
+        'dateJour'     => $dateJour,
+    ]);
+});
+
 Flight::route('GET /', function () {
     $pdo = Database::connexion();
 
@@ -23,21 +54,5 @@ Flight::route('GET /', function () {
 });
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
-Flight::route('POST /reserver', function () {
-    $data = Flight::request()->data;
-
-    $resa = new Reservation();
-    $resa->ajouter(
-        (string) $data->client,
-        (string) $data->menu,
-        (int) $data->couverts,
-        (string) $data->date_debut,
-        (string) $data->date_fin,
-        (string) $data->date_jour,
-        0
-    );
-
-    Flight::redirect('/');
-});
 
 Flight::start();
