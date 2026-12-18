@@ -20,8 +20,9 @@ Une ligne par tâche (ou par correction importante).
 
 ## Difficultés rencontrées
 
-(Un problème, la cause trouvée, la solution.)
+Conflit lors des pull et push resultat a des condes qui sont incoherents et qui marchent pas . 
+
 
 ## Apprentissages
 
-(Deux ou trois phrases : une notion maintenant comprise, une erreur à ne plus faire.)
+Se mettre d'accord sur la route de base et eviter de vouloir aller trop vite dans la repartition des taches.
