@@ -88,9 +88,11 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Les contrôles du navigateur peuvent être contournés facilement (par exemple en modifiant le code HTML ou en envoyant la requête autrement). De plus, tous les navigateurs ne se comportent pas de la même façon sur les champs « nombre » ou « date ». Il faut donc toujours vérifier les données côté serveur en PHP pour garantir qu'aucune saisie fausse n'entre dans la base.
+
+2. Cette règle est appliquée dans la méthode couvertsConfirmesPourJour() de src/Reservation.php, grâce à la condition SQL WHERE statut = 'confirmee'. Si on l'oubliait, Mme Hanta verrait des refus de réservation alors qu'il reste des places libres : par exemple, le 2026-03-10, les 50 couverts annulés de Rasoa Hanta seraient comptés à tort avec les 80 du Collège Andohalo (soit 130), et la demande de 40 couverts (cas N1-22) serait refusée au lieu d'être acceptée.
+
+3. Vérifier les règles dans un ordre fixe permet d'éviter les plantages et d'afficher toujours le même message clair (le premier refus s'affiche seul). Par exemple, si l'on saisit un nombre de couverts « 0 » et une date de début le « 2026-03-02 » (pour une date du jour au 2026-03-02), cela viole à la fois R1 (couverts à zéro) et R3 (début le jour même). Comme R1 est vérifiée avant R3, c'est l'erreur R1 qui s'affiche.
 
 ### Niveau 2
 
