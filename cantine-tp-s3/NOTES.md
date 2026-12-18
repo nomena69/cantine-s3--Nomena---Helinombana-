@@ -96,6 +96,8 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
+1. En PHP, 0.1 + 0.2 == 0.3 vaut false. Les nombres à virgule flottante (IEEE 754) sont stockés en binaire et ne peuvent pas représenter exactement certaines fractions décimales comme 0.1 ou 0.2 ; il reste donc de minuscules erreurs d'arrondi qui s'accumulent. Garder l'argent en entiers (avec intdiv() et sans round()) évite ces écarts sur les totaux, remises et arrondis.
+
+2. Marquer la réservation en annulee garde l'historique et la traçabilité (utile pour la comptabilité et les litiges). Avec un DELETE, on perdrait par exemple le montant initial de la réservation et la date d'annulation (ainsi que le remboursement calculé).
+
+3. Passer date_jour en paramètre rend le code déterministe et indépendant de la machine. Pour les tests, cela permet de rejouer toujours les mêmes jeux d'essai (même à des dates différentes de 2026) et de tester facilement les cas limites (veille, jour même, écarts de 2, 4, 5 ou 7 jours) sans modifier l'horloge du système.

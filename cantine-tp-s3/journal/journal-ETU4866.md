@@ -15,7 +15,7 @@ Une ligne par tâche (ou par correction importante).
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
 | 18-12-2026 | R3, R4 | 84695aa | N1-10, N1-15, N1-16, N1-17, N1-18, N1-19, N1-20, N1-21, N1-22, N1-23, N1-24 | B = relu, A = remarque |
-| | | | | |
+| 18-12-2026 | R5,R6,R7 |  | N2-01, N2-02, N2-03, N2-04, N2-05, N2-06, N2-07, N2-08, N2-09 | B = relu, A = remarque |
 | | | | | |
 
 ## Difficultés rencontrées

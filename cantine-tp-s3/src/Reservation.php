@@ -268,10 +268,14 @@ final class Reservation
             return ['ok' => false, 'message' => $erreurR4];
         }
 
+        $prixModel  = new Prix($this->pdo);
+        $detailPrix = $prixModel->calculerDetail($menu, $couverts, $dateDebut, $dateFin, $dateJour);
+        $montant    = $detailPrix['montant'];
+
         $sql = "INSERT INTO reservations
                     (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation, date_annulation, remboursement)
                 VALUES
-                    (:client, :menu, :couverts, :date_debut, :date_fin, 0, 'confirmee', :date_reservation, NULL, 0)";
+                    (:client, :menu, :couverts, :date_debut, :date_fin, :montant, 'confirmee', :date_reservation, NULL, 0)";
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([
@@ -280,13 +284,17 @@ final class Reservation
             ':couverts'         => $couverts,
             ':date_debut'       => $dateDebut,
             ':date_fin'         => $dateFin,
+            ':montant'          => $montant,
             ':date_reservation' => $dateJour,
         ]);
 
+        $montantFormate = number_format($montant, 0, '', ' ');
+
         return [
             'ok'      => true,
-            'message' => 'Réservation enregistrée avec succès.',
+            'message' => "Réservation enregistrée avec succès — montant : {$montantFormate} Ar.",
             'id'      => (int) $this->pdo->lastInsertId(),
+            'montant' => $montant,
         ];
     }
 }
