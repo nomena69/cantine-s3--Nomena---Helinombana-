@@ -15,7 +15,7 @@ Une ligne par tâche (ou par correction importante).
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
 | 18/12/2026 | R1 | f83e8be | N1-01,N1-02,N1-03,N1-04,N1-05,N1-06,N1-08,N1-09 | Nombana et Nomena : Gros probleme de structure surtout au niveau des fonctions et donc conflits |
-| 18/12/2026 | R2 |  | N1-10,N1-11,N1-12,N1-13,N1-14 | |
+| 18/12/2026 | R2 | 3053bd3 | N1-10,N1-11,N1-12,N1-13,N1-14 | Nombana : tout est ok |
 | | | | | |
 
 ## Difficultés rencontrées
