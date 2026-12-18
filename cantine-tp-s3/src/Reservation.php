@@ -55,6 +55,27 @@ final class Reservation
         return null;
     }
 
+    public function verifierR2(string $dateDebut, string $dateFin): ?string{
+        $dtDebut = DateTimeImmutable::createFromFormat('!Y-m-d', $dateDebut);
+        $dtFin   = DateTimeImmutable::createFromFormat('!Y-m-d', $dateFin);
+
+        if ($dtDebut === false || $dtFin === false || $dtDebut->format('Y-m-d') !== $dateDebut || $dtFin->format('Y-m-d') !== $dateFin) {
+            return 'R2 : Les dates doivent être au format AAAA-MM-JJ et exister réellement.';
+        }
+
+        if ($dtFin < $dtDebut) {
+            return 'R2 : La date de fin ne peut pas être antérieure à la date de début.';
+        }
+
+        $dureeJours = (int) $dtDebut->diff($dtFin)->days + 1;
+
+        if ($dureeJours > 5) {
+            return "R2 : La durée maximale est de 5 jours (demandé : {$dureeJours} jours).";
+        }
+
+        return null;
+    }
+
     public function ajouter(
         string $client,
         string $menu,
@@ -230,6 +251,11 @@ final class Reservation
         $erreurMenu = $this->verifierMenu($menu);
         if ($erreurMenu !== null) {
             return ['ok' => false, 'message' => $erreurMenu];
+        }
+
+        $erreurR2 = $this->verifierR2($dateDebut, $dateFin);
+        if ($erreurR2 !== null) {
+            return ['ok' => false, 'message' => $erreurR2];
         }
 
         $erreurR3 = $this->verifierR3($dateDebut, $dateJour);
