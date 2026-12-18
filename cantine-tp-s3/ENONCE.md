@@ -291,7 +291,7 @@ Répondez en quelques phrases dans `NOTES.md`.
 
 | Tâche | Contenu | Responsable | Relecture croisée |
 |---|---|---|---|
-| T5 | R5, R6, R7 : calcul du montant (une fonction à part), enregistrement et message | B | A |
+| T5 | R5, R6, R7 : calcul du montant (une fonction à part), enregistrement et message | A et B | A |
 | T6 | Route `POST /annuler/@id` et règle R8 | A | B |
 | T7 | Jeux d'essai du niveau 2 : chacun teste le code de l'autre. Réponses aux questions. | A et B | |
 | T8 | Journaux, étiquette `niveau-2`, vérification du dépôt en ligne | A et B | |
