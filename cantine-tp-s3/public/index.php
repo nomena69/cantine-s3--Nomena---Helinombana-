@@ -1,8 +1,8 @@
 <?php
 
-declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
+require __DIR__ . '/../src/Reservation.php';
 
 use App\Database;
 
@@ -23,5 +23,21 @@ Flight::route('GET /', function () {
 });
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
+Flight::route('POST /reserver', function () {
+    $data = Flight::request()->data;
+
+    $resa = new Reservation();
+    $resa->ajouter(
+        (string) $data->client,
+        (string) $data->menu,
+        (int) $data->couverts,
+        (string) $data->date_debut,
+        (string) $data->date_fin,
+        (string) $data->date_jour,
+        0
+    );
+
+    Flight::redirect('/');
+});
 
 Flight::start();
