@@ -25,9 +25,10 @@ Flight::route('GET /', function () {
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
 Flight::route('POST /reserver', function () {
     $data = Flight::request()->data;
+    $pdo = Database::connexion();
 
     $resa = new Reservation();
-    $resa->ajouter(
+    $erreur = $resa->ajouter(
         (string) $data->client,
         (string) $data->menu,
         (int) $data->couverts,
@@ -37,7 +38,27 @@ Flight::route('POST /reserver', function () {
         0
     );
 
-    Flight::redirect('/');
+    if ($erreur !== null) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $resa->menus(),
+            'message' => $erreur,
+            'type' => 'erreur',
+            'saisie' => $data->getData(),
+            'dateJour' => '2026-03-02',
+        ]);
+
+        return;
+    }
+
+    Flight::render('accueil', [
+        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+        'menus' => $resa->menus(),
+        'message' => 'Réservation enregistrée avec succès.',
+        'type' => 'insertion avec succes',
+        'saisie' => [],
+        'dateJour' => '2026-03-02',
+    ]);
 });
 
 Flight::start();
